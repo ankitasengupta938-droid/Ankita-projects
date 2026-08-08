@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CineFlix</title>
+
+
+    <!-- ================= CSS ================= -->
+
+    <style>
+
+        /* Remove default spacing */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        /* Whole website */
+
+        body {
+            font-family: Arial, sans-serif;
+
+            color: white;
+
+            min-height: 100vh;
+
+            background-image:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.55),
+                    rgba(0, 0, 0, 0.75)
+                ),
+
+                url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba");
+
+            background-size: cover;
+
+            background-position: center;
+
+            background-attachment: fixed;
+        }
+
+
+        /* ================= NAVBAR ================= */
+
+        nav {
+            height: 80px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            padding: 0 7%;
+        }
+
+
+        /* Website logo */
+
+        nav h1 {
+            color: #e50914;
+
+            font-size: 36px;
+
+            font-weight: bold;
+        }
+
+
+        /* Right side */
+
+        .nav-right {
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+        }
+
+
+        /* Language */
+
+        select {
+            background: rgba(0, 0, 0, 0.8);
+
+            color: white;
+
+            padding: 9px 12px;
+
+            border: 1px solid white;
+
+            border-radius: 4px;
+        }
+
+
+        /* All buttons */
+
+        button {
+            background: #e50914;
+
+            color: white;
+
+            border: none;
+
+            padding: 10px 18px;
+
+            border-radius: 4px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+
+        /* Button hover */
+
+        button:hover {
+            background: #b20710;
+        }
+
+
+        /* ================= MAIN SECTION ================= */
+
+        .main {
+            min-height: calc(100vh - 80px);
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            align-items: center;
+
+            text-align: center;
+
+            padding: 20px;
+        }
+
+
+        /* Main heading */
+
+        .main h2 {
+            font-size: 55px;
+
+            line-height: 1.1;
+
+            margin-bottom: 20px;
+
+            text-shadow: 2px 2px 10px black;
+        }
+
+
+        /* Price */
+
+        .main h3 {
+            font-size: 20px;
+
+            margin-bottom: 20px;
+        }
+
+
+        /* Description */
+
+        .main p {
+            font-size: 17px;
+
+            margin-bottom: 20px;
+        }
+
+
+        /* ================= EMAIL BOX ================= */
+
+        .email-box {
+            display: flex;
+
+            gap: 8px;
+        }
+
+
+        /* Email input */
+
+        .email-box input {
+            width: 350px;
+
+            height: 55px;
+
+            padding: 15px;
+
+            font-size: 16px;
+
+            background: rgba(0, 0, 0, 0.7);
+
+            color: white;
+
+            border: 1px solid white;
+
+            border-radius: 4px;
+
+            outline: none;
+        }
+
+
+        /* Get Started */
+
+        .email-box button {
+            height: 55px;
+
+            padding: 0 25px;
+
+            font-size: 17px;
+        }
+
+
+        /* Small text */
+
+        small {
+            margin-top: 15px;
+
+            color: #ddd;
+        }
+
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 600px) {
+
+            nav {
+                padding: 0 20px;
+            }
+
+
+            nav h1 {
+                font-size: 25px;
+            }
+
+
+            .nav-right {
+                gap: 5px;
+            }
+
+
+            select {
+                padding: 7px;
+            }
+
+
+            nav button {
+                padding: 8px 12px;
+            }
+
+
+            .main h2 {
+                font-size: 38px;
+            }
+
+
+            .main h3 {
+                font-size: 17px;
+            }
+
+
+            .main p {
+                font-size: 14px;
+            }
+
+
+            .email-box {
+                flex-direction: column;
+
+                align-items: center;
+            }
+
+
+            .email-box input {
+                width: 300px;
+            }
+
+
+            .email-box button {
+                width: 150px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= NAVIGATION ================= -->
+
+    <nav>
+
+        <!-- Website name -->
+
+        <h1>
+            CineFlix
+        </h1>
+
+
+        <!-- Right side -->
+
+        <div class="nav-right">
+
+            <!-- Language -->
+
+            <select>
+
+                <option>
+                    English
+                </option>
+
+                <option>
+                    Hindi
+                </option>
+
+                <option>
+                    Bengali
+                </option>
+
+            </select>
+
+
+            <!-- Sign In -->
+
+            <button onclick="signIn()">
+                Sign In
+            </button>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <div class="main">
+
+
+        <!-- Main heading -->
+
+        <h2>
+            Unlimited movies,
+            <br>
+            shows, and more
+        </h2>
+
+
+        <!-- Subtitle -->
+
+        <h3>
+            Plans start at ₹149. Cancel anytime.
+        </h3>
+
+
+        <!-- Description -->
+
+        <p>
+            Ready to watch?
+            Enter your email to start your membership.
+        </p>
+
+
+        <!-- Email -->
+
+        <div class="email-box">
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Email address"
+            >
+
+
+            <button onclick="start()">
+
+                Get Started
+
+            </button>
+
+        </div>
+
+
+        <!-- Bottom text -->
+
+        <small>
+            New members only. Terms apply.
+        </small>
+
+
+    </div>
+
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+
+        /* Get Started button */
+
+        function start() {
+
+            let email =
+                document.getElementById("email").value;
+
+
+            /* Check if email is empty */
+
+            if (email == "") {
+
+                alert(
+                    "Please enter your email."
+                );
+
+            }
+
+
+            /* Check if email contains @ */
+
+            else if (!email.includes("@")) {
+
+                alert(
+                    "Please enter a valid email."
+                );
+
+            }
+
+
+            /* Successful */
+
+            else {
+
+                alert(
+                    "Welcome to CineFlix! 🎬"
+                );
+
+            }
+
+        }
+
+
+
+        /* Sign In button */
+
+        function signIn() {
+
+            alert(
+                "Sign In page coming soon!"
+            );
+
+        }
+
+
+    </script>
+
+
+</body>
+
+</html>
